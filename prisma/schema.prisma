@@ -1,0 +1,104 @@
+// ─── Prisma Schema ────────────────────────────────────────────
+// Database schema for the PixelVault image-selling platform.
+// Models: User, Image, Order, Payment
+//
+// Prisma 7: The datasource URL is configured in prisma.config.ts,
+// NOT in this file. Only the provider is declared here.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── User ────────────────────────────────────────────────────
+// Represents a customer, identified by email.
+// No password — users login or check out with their email.
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders Order[]
+
+  @@map("users")
+}
+
+// ─── Image ────────────────────────────────────────────────────
+// Stores image metadata uploaded by the admin.
+
+model Image {
+  id          String   @id @default(uuid())
+  title       String
+  description String   @default("")
+  price       Float
+  category    String   @default("Other")
+  tags        String[] @default([])
+  imageUrl    String
+  uploadDate  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orders Order[]
+
+  @@map("images")
+}
+
+// ─── Order ────────────────────────────────────────────────────
+// Tracks a purchase order. Maps exactly to the requested schema.
+
+model Order {
+  id                String        @id @default(uuid())
+  userId            String
+  imageId           String
+  amount            Float
+  paymentId         String?       @unique // References the Payment table's local ID if paid
+  razorpayOrderId   String?       @unique
+  razorpayPaymentId String?
+  paymentStatus     PaymentStatus @default(PENDING)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id])
+  image   Image    @relation(fields: [imageId], references: [id])
+  payment Payment? @relation(fields: [paymentId], references: [id])
+
+  @@index([userId])
+  @@index([imageId])
+  @@index([razorpayOrderId])
+  @@map("orders")
+}
+
+// ─── Payment ──────────────────────────────────────────────────
+// Detailed payment record created after successful verification.
+
+model Payment {
+  id                String   @id @default(uuid())
+  orderId           String   @unique
+  razorpayPaymentId String
+  razorpayOrderId   String
+  razorpaySignature String
+  amount            Float
+  currency          String   @default("INR")
+  method            String?
+  createdAt         DateTime @default(now())
+
+  // Note: One-to-one relationship with Order
+  order Order?
+
+  @@map("payments")
+}
+
+// ─── Enums ────────────────────────────────────────────────────
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}

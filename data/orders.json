@@ -1,0 +1,14 @@
+[
+  {
+    "id": "b7ef34b9-258b-4201-917f-0376a544f012",
+    "userId": "95c2997e-5103-453b-81eb-540b8227e12f",
+    "imageId": "ccdd3f31-6cb7-498f-85c5-99aca677dc4c",
+    "amount": 1,
+    "currency": "INR",
+    "paymentId": null,
+    "razorpayOrderId": null,
+    "razorpayPaymentId": null,
+    "paymentStatus": "FAILED",
+    "createdAt": "2026-07-20T15:26:45.309Z"
+  }
+]

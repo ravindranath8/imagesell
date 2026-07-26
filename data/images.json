@@ -1,0 +1,54 @@
+[
+  {
+    "id": "403019e8-cba3-42d1-8683-887f8cec73e0",
+    "title": "beautifull image",
+    "description": "",
+    "price": 200,
+    "category": "People",
+    "tags": [],
+    "imageUrl": "/uploads/1784546662149-e8157241-d124-4871-92cd-3b14da3c815a.jpg",
+    "uploadDate": "2026-07-20T11:24:22.152Z"
+  },
+  {
+    "id": "67619ab8-77b1-4d9e-a435-43aba0e9def2",
+    "title": "nature image",
+    "price": 200,
+    "imageUrl": "/uploads/1784546628707-bec26f11-b6ee-4ebc-b820-bb772cd74488.jpg",
+    "uploadDate": "2026-07-20T11:23:48.711Z",
+    "description": "",
+    "category": "Nature",
+    "tags": [
+      "sunset"
+    ]
+  },
+  {
+    "id": "ebe9708b-a967-4806-b26a-90d48af11607",
+    "title": "new",
+    "price": 234,
+    "imageUrl": "/uploads/1784331159542-e513b071-77aa-4d65-af20-2951e8be3a8a.jpg",
+    "uploadDate": "2026-07-17T23:32:39.545Z",
+    "description": "",
+    "category": "Other",
+    "tags": []
+  },
+  {
+    "id": "8a20239f-b409-44bc-8951-4010a4243bfc",
+    "title": "asd",
+    "price": 122,
+    "imageUrl": "/uploads/1784330066140-d64b9d15-6242-4f9c-8569-4001c812cf3b.png",
+    "uploadDate": "2026-07-17T23:14:26.143Z",
+    "description": "",
+    "category": "Other",
+    "tags": []
+  },
+  {
+    "id": "ccdd3f31-6cb7-498f-85c5-99aca677dc4c",
+    "title": "s",
+    "price": 1,
+    "imageUrl": "/uploads/1784329533339-4d1cb0ae-697c-4a30-bc62-4a47c7e8a7cd.jpg",
+    "uploadDate": "2026-07-17T23:05:33.344Z",
+    "description": "",
+    "category": "Other",
+    "tags": []
+  }
+]
