@@ -24,10 +24,10 @@ export default async function ImageGalleryPage({
   const images = await searchImages(activeSearch, activeCategory);
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6 lg:px-8 dark:bg-zinc-950 transition-colors">
+    <main className="min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8 transition-colors">
       <div className="mx-auto max-w-7xl">
         {/* Page Header */}
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between animate-fade-in-up">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400">
               Browse images
@@ -41,14 +41,14 @@ export default async function ImageGalleryPage({
           </div>
           <Link
             href="/"
-            className="inline-flex shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-zinc-850 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="inline-flex shrink-0 items-center justify-center rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-50 hover:shadow-md dark:border-zinc-800/60 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             Back to Home
           </Link>
         </div>
 
         {/* Filter Controls & Search */}
-        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between animate-fade-in-up stagger-2">
           {/* Reusable Search Bar */}
           <div className="w-full lg:max-w-md">
             <SearchBar placeholder="Search titles, descriptions, tags..." defaultValue={activeSearch} />
@@ -61,10 +61,10 @@ export default async function ImageGalleryPage({
             </span>
             <Link
               href="/images"
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200 ${
                 activeCategory === "All"
-                  ? "bg-blue-600 text-white shadow-md dark:bg-blue-500"
-                  : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:bg-zinc-850"
+                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20"
+                  : "bg-white/80 backdrop-blur-sm text-slate-700 border border-slate-200/60 hover:bg-slate-50 hover:shadow-sm dark:bg-zinc-900/80 dark:text-zinc-300 dark:border-zinc-800/60 dark:hover:bg-zinc-800"
               }`}
             >
               All
@@ -73,10 +73,10 @@ export default async function ImageGalleryPage({
               <Link
                 key={cat}
                 href={`/images?category=${encodeURIComponent(cat)}${activeSearch ? `&search=${encodeURIComponent(activeSearch)}` : ""}`}
-                className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200 ${
                   activeCategory === cat
-                    ? "bg-blue-600 text-white shadow-md dark:bg-blue-500"
-                    : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:bg-zinc-850"
+                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20"
+                    : "bg-white/80 backdrop-blur-sm text-slate-700 border border-slate-200/60 hover:bg-slate-50 hover:shadow-sm dark:bg-zinc-900/80 dark:text-zinc-300 dark:border-zinc-800/60 dark:hover:bg-zinc-800"
                 }`}
               >
                 {cat}
@@ -87,7 +87,7 @@ export default async function ImageGalleryPage({
 
         {/* Gallery Results */}
         {images.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-200 bg-white p-16 text-center dark:border-zinc-850 dark:bg-zinc-900">
+          <div className="rounded-3xl border border-dashed border-slate-200/60 bg-white/60 backdrop-blur-sm p-16 text-center dark:border-zinc-800/60 dark:bg-zinc-900/60 animate-scale-in">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -111,8 +111,10 @@ export default async function ImageGalleryPage({
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {images.map((image) => (
-              <ImageCard key={image.id} image={image} />
+            {images.map((image, index) => (
+              <div key={image.id} className={`animate-fade-in-up stagger-${Math.min(index + 1, 10)}`}>
+                <ImageCard image={image} />
+              </div>
             ))}
           </div>
         )}

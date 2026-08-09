@@ -72,10 +72,10 @@ export default function PurchasesPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6 lg:px-8 dark:bg-zinc-950 transition-colors">
+    <main className="min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8 transition-colors">
       <div className="mx-auto max-w-4xl">
         {/* Page Header */}
-        <div className="mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-fade-in-up">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400">
               Customer Portal
@@ -90,7 +90,7 @@ export default function PurchasesPage() {
           {email && (
             <button
               onClick={handleLogout}
-              className="self-start sm:self-center rounded-2xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-850"
+              className="self-start sm:self-center rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-50 hover:shadow-md dark:border-zinc-800/60 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
               Sign Out Library
             </button>
@@ -99,38 +99,42 @@ export default function PurchasesPage() {
 
         {/* Not Signed In State */}
         {!email && !searched ? (
-          <div className="mx-auto max-w-md mt-12 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-zinc-850 dark:bg-zinc-900">
-            <div className="text-center mb-6">
-              <span className="text-3xl">🔑</span>
-              <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
-                Enter your email address
-              </h2>
-              <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">
-                Type the email used during checkout to view and download your licensed visual assets.
-              </p>
+          <div className="mx-auto max-w-md mt-12 animate-scale-in">
+            {/* Ambient glow */}
+            <div className="absolute left-1/2 -translate-x-1/2 w-80 h-80 bg-indigo-500/8 rounded-full blur-3xl animate-breathe pointer-events-none" />
+            <div className="relative rounded-3xl glass-premium p-8 shadow-xl animate-pulse-glow">
+              <div className="text-center mb-6">
+                <span className="text-3xl">🔑</span>
+                <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+                  Enter your email address
+                </h2>
+                <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">
+                  Type the email used during checkout to view and download your licensed visual assets.
+                </p>
+              </div>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  type="email"
+                  value={emailInput}
+                  onChange={(e) => setEmailInput(e.target.value)}
+                  placeholder="jane@example.com"
+                  required
+                  className="w-full rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-4 py-3.5 text-sm text-slate-900 shadow-sm outline-none transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:shadow-lg focus:shadow-blue-500/5 dark:border-zinc-700/60 dark:bg-zinc-800/80 dark:text-white dark:focus:border-blue-500"
+                />
+                <button
+                  type="submit"
+                  className="w-full rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:from-blue-500 hover:to-indigo-500 hover:shadow-blue-500/30 transition-all duration-200"
+                >
+                  Access My Library
+                </button>
+              </form>
             </div>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="email"
-                value={emailInput}
-                onChange={(e) => setEmailInput(e.target.value)}
-                placeholder="jane@example.com"
-                required
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-blue-500"
-              />
-              <button
-                type="submit"
-                className="w-full rounded-2xl bg-blue-600 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition hover:shadow-blue-500/30"
-              >
-                Access My Library
-              </button>
-            </form>
           </div>
         ) : loading ? (
           /* Loading Skeleton State */
           <div className="space-y-4 mt-8">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="animate-pulse flex items-center justify-between rounded-3xl bg-white p-6 shadow-sm dark:bg-zinc-900">
+              <div key={i} className="animate-pulse flex items-center justify-between rounded-3xl bg-white/60 backdrop-blur-sm p-6 shadow-sm dark:bg-zinc-900/60">
                 <div className="flex items-center gap-4">
                   <div className="h-16 w-16 rounded-2xl bg-slate-200 dark:bg-zinc-800" />
                   <div className="space-y-2">
@@ -144,7 +148,7 @@ export default function PurchasesPage() {
           </div>
         ) : searched && orders.length === 0 ? (
           /* Empty Purchases State */
-          <div className="mt-8 rounded-3xl border border-dashed border-slate-200 bg-white p-16 text-center dark:border-zinc-850 dark:bg-zinc-900">
+          <div className="mt-8 rounded-3xl border border-dashed border-slate-200/60 bg-white/60 backdrop-blur-sm p-16 text-center dark:border-zinc-800/60 dark:bg-zinc-900/60 animate-scale-in">
             <span className="text-4xl">📂</span>
             <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
               No purchases found
@@ -154,7 +158,7 @@ export default function PurchasesPage() {
             </p>
             <button
               onClick={() => setSearched(false)}
-              className="mt-6 inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-850"
+              className="mt-6 inline-flex items-center justify-center rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-zinc-800/60 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-all duration-200"
             >
               Try another email
             </button>
@@ -162,15 +166,15 @@ export default function PurchasesPage() {
         ) : (
           /* List of Purchases */
           <div className="space-y-4 mt-8">
-            <p className="text-xs text-slate-400 dark:text-zinc-500 font-bold uppercase tracking-wider mb-2">
+            <p className="text-xs text-slate-400 dark:text-zinc-500 font-bold uppercase tracking-wider mb-2 animate-fade-in-up">
               Viewing licenses linked to: {email}
             </p>
-            {orders.map((order) => {
+            {orders.map((order, index) => {
               const isPaid = order.paymentStatus === "PAID";
               return (
                 <div
                   key={order.id}
-                  className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-850 dark:bg-zinc-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 hover:shadow-md transition-shadow duration-300"
+                  className={`overflow-hidden rounded-3xl glass-premium p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 hover:shadow-lg transition-all duration-300 animate-fade-in-up stagger-${Math.min(index + 1, 10)}`}
                 >
                   <div className="flex items-center gap-4 w-full sm:w-auto">
                     {order.image && (
@@ -209,7 +213,7 @@ export default function PurchasesPage() {
                   {isPaid ? (
                     <a
                       href={`/api/download/${order.imageId}?email=${encodeURIComponent(email)}`}
-                      className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 text-sm font-semibold shadow-md transition duration-200"
+                      className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-5 py-3 text-sm font-semibold shadow-lg shadow-emerald-500/15 hover:shadow-emerald-500/25 transition-all duration-200"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"

@@ -42,8 +42,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-zinc-950">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl dark:border-zinc-850 dark:bg-zinc-900">
+    <div className="flex min-h-screen items-center justify-center bg-transparent px-4">
+      {/* Ambient glow behind card */}
+      <div className="absolute w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-3xl animate-breathe pointer-events-none" />
+      <div className="absolute w-[400px] h-[400px] bg-purple-500/8 rounded-full blur-3xl animate-breathe pointer-events-none" style={{ animationDelay: "2s" }} />
+
+      <div className="relative w-full max-w-md rounded-3xl glass-premium p-8 shadow-2xl animate-scale-in animate-pulse-glow">
         <div className="text-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Admin Login
@@ -62,7 +66,7 @@ export default function LoginPage() {
               <input
                 type="email"
                 placeholder="Enter Email"
-                className="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-850 dark:text-white dark:focus:border-blue-500"
+                className="mt-2 block w-full rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-4 py-3.5 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:shadow-lg focus:shadow-blue-500/5 dark:border-zinc-700/60 dark:bg-zinc-800/80 dark:text-white dark:focus:border-blue-500"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -76,7 +80,7 @@ export default function LoginPage() {
               <input
                 type="password"
                 placeholder="Enter Password"
-                className="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-850 dark:text-white dark:focus:border-blue-500"
+                className="mt-2 block w-full rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-4 py-3.5 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:shadow-lg focus:shadow-blue-500/5 dark:border-zinc-700/60 dark:bg-zinc-800/80 dark:text-white dark:focus:border-blue-500"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -87,13 +91,13 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center rounded-2xl bg-blue-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-700 hover:shadow-blue-500/30 disabled:bg-blue-400 dark:bg-blue-500 dark:hover:bg-blue-600"
+            className="flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-200 hover:from-blue-500 hover:to-indigo-500 hover:shadow-blue-500/30 hover:scale-[1.01] disabled:from-blue-400 disabled:to-indigo-400 disabled:scale-100 dark:shadow-blue-500/10"
           >
             {loading ? "Signing in..." : "Login"}
           </button>
         </form>
 
-        <div className="mt-8 rounded-2xl bg-slate-50 p-4 text-xs text-slate-500 dark:bg-zinc-850 dark:text-zinc-400">
+        <div className="mt-8 rounded-2xl bg-slate-50/80 backdrop-blur-sm p-4 text-xs text-slate-500 dark:bg-zinc-800/50 dark:text-zinc-400">
           <p className="text-center font-semibold text-slate-700 dark:text-zinc-300 mb-1">
             Demo Credentials (Check .env.local)
           </p>

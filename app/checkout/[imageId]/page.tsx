@@ -26,10 +26,10 @@ export default async function CheckoutPage({ params }: Props) {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6 lg:px-8 dark:bg-zinc-950 transition-colors">
+    <main className="min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8 transition-colors">
       <div className="mx-auto max-w-4xl">
         {/* Navigation */}
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex items-center justify-between animate-fade-in-up">
           <Link
             href={`/images/${image.id}`}
             className="inline-flex items-center text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200 transition"
@@ -42,7 +42,7 @@ export default async function CheckoutPage({ params }: Props) {
         </div>
 
         {/* Checkout Header */}
-        <div className="mb-10 text-center md:text-left">
+        <div className="mb-10 text-center md:text-left animate-fade-in-up stagger-1">
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Complete your order
           </h1>
@@ -54,7 +54,7 @@ export default async function CheckoutPage({ params }: Props) {
         {/* Checkout Grid */}
         <div className="grid gap-10 md:grid-cols-[1fr_0.9fr]">
           {/* Left panel: Info and Form */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-zinc-850 dark:bg-zinc-900">
+          <div className="rounded-3xl glass-premium p-8 shadow-lg animate-fade-in-up stagger-2">
             <h2 className="text-xl font-bold text-slate-950 dark:text-white mb-6">
               Billing Information
             </h2>
@@ -66,18 +66,18 @@ export default async function CheckoutPage({ params }: Props) {
           </div>
 
           {/* Right panel: Summary Card */}
-          <div className="space-y-6">
+          <div className="space-y-6 animate-fade-in-up stagger-3">
             {/* Image Preview & Details Card */}
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-zinc-850 dark:bg-zinc-900">
-              <div className="relative aspect-video w-full bg-slate-100 dark:bg-zinc-950">
+            <div className="overflow-hidden rounded-3xl glass-premium shadow-lg">
+              <div className="relative aspect-video w-full bg-slate-100/80 dark:bg-zinc-950/80 overflow-hidden group">
                 <img
                   src={image.imageUrl}
                   alt={image.title}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="p-6">
-                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+                <span className="rounded-full bg-gradient-to-r from-blue-50 to-indigo-50 px-3 py-1 text-xs font-semibold text-blue-600 dark:from-blue-900/30 dark:to-indigo-900/30 dark:text-blue-400">
                   {image.category}
                 </span>
                 <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white line-clamp-1">
@@ -87,7 +87,7 @@ export default async function CheckoutPage({ params }: Props) {
                   Standard Royalty-Free Digital License
                 </p>
 
-                <div className="mt-6 border-t border-slate-100 pt-4 dark:border-zinc-850 space-y-3">
+                <div className="mt-6 border-t border-slate-100/60 pt-4 dark:border-zinc-800/60 space-y-3">
                   <div className="flex justify-between text-sm">
                     <span className="text-slate-500 dark:text-zinc-400">Image License</span>
                     <span className="font-semibold text-slate-800 dark:text-zinc-200">₹{image.price.toFixed(2)}</span>
@@ -96,16 +96,16 @@ export default async function CheckoutPage({ params }: Props) {
                     <span className="text-slate-500 dark:text-zinc-400">Gateway Fees</span>
                     <span className="text-emerald-600 font-semibold dark:text-emerald-400">FREE</span>
                   </div>
-                  <div className="border-t border-slate-100 pt-3 dark:border-zinc-850 flex justify-between text-base font-bold">
+                  <div className="border-t border-slate-100/60 pt-3 dark:border-zinc-800/60 flex justify-between text-base font-bold">
                     <span className="text-slate-900 dark:text-white">Total Amount</span>
-                    <span className="text-slate-900 dark:text-white">₹{image.price.toFixed(2)}</span>
+                    <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-indigo-400">₹{image.price.toFixed(2)}</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Security Badges */}
-            <div className="rounded-2xl bg-slate-100 p-6 dark:bg-zinc-900/50 space-y-4">
+            <div className="rounded-2xl glass-premium p-6 space-y-4 animate-fade-in-up stagger-4">
               <div className="flex items-start gap-3">
                 <span className="text-lg mt-0.5">🔒</span>
                 <div>
@@ -115,7 +115,7 @@ export default async function CheckoutPage({ params }: Props) {
                   </p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 border-t border-slate-200/60 pt-4 dark:border-zinc-800">
+              <div className="flex items-start gap-3 border-t border-slate-200/40 pt-4 dark:border-zinc-800/40">
                 <span className="text-lg mt-0.5">💳</span>
                 <div>
                   <h4 className="text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wide">Razorpay Secured Gateway</h4>

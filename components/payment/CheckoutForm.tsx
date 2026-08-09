@@ -58,7 +58,7 @@ export default function CheckoutForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-950/30 dark:bg-red-950/20 dark:text-red-400">
+        <div className="rounded-2xl border border-red-200/60 bg-red-50/80 backdrop-blur-sm p-4 text-sm text-red-700 dark:border-red-950/30 dark:bg-red-950/20 dark:text-red-400 animate-scale-in">
           {error}
         </div>
       )}
@@ -78,7 +78,7 @@ export default function CheckoutForm({
           placeholder="e.g. Jane Doe"
           disabled={loading}
           required
-          className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-blue-500"
+          className="mt-2 w-full rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-4 py-3.5 text-sm text-slate-900 shadow-sm outline-none transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:shadow-lg focus:shadow-blue-500/5 dark:border-zinc-700/60 dark:bg-zinc-800/80 dark:text-white dark:focus:border-blue-500"
         />
       </div>
 
@@ -97,18 +97,18 @@ export default function CheckoutForm({
           placeholder="e.g. jane@example.com"
           disabled={loading}
           required
-          className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-blue-500"
+          className="mt-2 w-full rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-4 py-3.5 text-sm text-slate-900 shadow-sm outline-none transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:shadow-lg focus:shadow-blue-500/5 dark:border-zinc-700/60 dark:bg-zinc-800/80 dark:text-white dark:focus:border-blue-500"
         />
         <p className="mt-2 text-xs text-slate-500 dark:text-zinc-400">
           The download link and purchase history will be linked to this email.
         </p>
       </div>
 
-      <div className="border-t border-slate-100 pt-6 dark:border-zinc-850">
+      <div className="border-t border-slate-100/60 pt-6 dark:border-zinc-800/60">
         <button
           type="submit"
           disabled={loading}
-          className="relative w-full flex items-center justify-center rounded-2xl bg-blue-600 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition-all duration-200 hover:shadow-blue-500/30 disabled:bg-blue-400 dark:bg-blue-500 dark:hover:bg-blue-600 dark:disabled:bg-blue-700"
+          className="relative w-full flex items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:from-blue-500 hover:to-indigo-500 hover:shadow-blue-500/30 hover:scale-[1.01] transition-all duration-200 disabled:from-blue-400 disabled:to-indigo-400 disabled:scale-100"
         >
           {loading ? (
             <span className="flex items-center gap-2">

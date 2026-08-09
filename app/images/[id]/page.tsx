@@ -17,15 +17,15 @@ export default async function ImageDetailPage({ params }: Props) {
 
   if (!image) {
     return (
-      <main className="min-h-screen bg-slate-50 px-4 py-16 sm:px-6 lg:px-8 dark:bg-zinc-950">
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="rounded-3xl border border-red-200 bg-red-50 p-12 text-red-700 dark:border-red-900/30 dark:bg-red-950/20 dark:text-red-400">
+      <main className="min-h-screen bg-transparent px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl text-center animate-scale-in">
+          <div className="rounded-3xl border border-red-200/60 bg-red-50/80 backdrop-blur-sm p-12 text-red-700 dark:border-red-900/30 dark:bg-red-950/20 dark:text-red-400">
             Image not found. It may have been removed from the gallery.
           </div>
           <div className="mt-8">
             <Link
               href="/images"
-              className="inline-flex items-center justify-center rounded-2xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-blue-700"
+              className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-200 hover:from-blue-500 hover:to-indigo-500"
             >
               Back to Gallery
             </Link>
@@ -39,10 +39,10 @@ export default async function ImageDetailPage({ params }: Props) {
   const relatedImages = await getRelatedImages(image.id, image.category, 4);
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6 lg:px-8 dark:bg-zinc-950 transition-colors">
+    <main className="min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8 transition-colors">
       <div className="mx-auto max-w-7xl">
         {/* Navigation / Header */}
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between animate-fade-in-up">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400">
               Image detail
@@ -54,13 +54,13 @@ export default async function ImageDetailPage({ params }: Props) {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/images"
-              className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-zinc-850 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-50 hover:shadow-md dark:border-zinc-800/60 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
               Back to Gallery
             </Link>
             <Link
               href="/"
-              className="rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition dark:bg-blue-500 dark:hover:bg-blue-600"
+              className="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:from-blue-500 hover:to-indigo-500 transition-all duration-200"
             >
               Home
             </Link>
@@ -70,18 +70,18 @@ export default async function ImageDetailPage({ params }: Props) {
         {/* Details Grid */}
         <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] mb-20">
           {/* Left panel: Large Image */}
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-zinc-850 dark:bg-zinc-900">
-            <div className="overflow-hidden rounded-2xl bg-slate-100 dark:bg-zinc-950">
+          <div className="overflow-hidden rounded-3xl glass-premium p-4 shadow-lg animate-fade-in-up stagger-2">
+            <div className="overflow-hidden rounded-2xl bg-slate-100/80 dark:bg-zinc-950/80 group">
               <img
                 src={image.imageUrl}
                 alt={image.title}
-                className="w-full object-contain max-h-[600px] mx-auto transition-transform duration-500 hover:scale-[1.02]"
+                className="w-full object-contain max-h-[600px] mx-auto transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </div>
           </div>
 
           {/* Right panel: Meta Info */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-zinc-850 dark:bg-zinc-900 flex flex-col justify-between">
+          <div className="rounded-3xl glass-premium p-8 shadow-lg flex flex-col justify-between animate-fade-in-up stagger-3">
             <div className="space-y-6">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
@@ -93,7 +93,7 @@ export default async function ImageDetailPage({ params }: Props) {
                 <ImageActionBlock imageId={image.id} price={image.price} />
               </div>
 
-              <div className="border-t border-slate-100 pt-6 dark:border-zinc-850">
+              <div className="border-t border-slate-100/60 pt-6 dark:border-zinc-800/60">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                   Uploaded
                 </h3>
@@ -107,18 +107,18 @@ export default async function ImageDetailPage({ params }: Props) {
               </div>
 
               {image.category && (
-                <div className="border-t border-slate-100 pt-6 dark:border-zinc-850">
+                <div className="border-t border-slate-100/60 pt-6 dark:border-zinc-800/60">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                     Category
                   </h3>
-                  <span className="mt-2 inline-block rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-700 dark:bg-zinc-800 dark:text-zinc-300">
+                  <span className="mt-2 inline-block rounded-full bg-gradient-to-r from-blue-50 to-indigo-50 px-3 py-1 text-sm font-semibold text-blue-700 dark:from-zinc-800 dark:to-zinc-800 dark:text-zinc-300">
                     {image.category}
                   </span>
                 </div>
               )}
 
               {image.tags && image.tags.length > 0 && (
-                <div className="border-t border-slate-100 pt-6 dark:border-zinc-850">
+                <div className="border-t border-slate-100/60 pt-6 dark:border-zinc-800/60">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                     Keywords / Tags
                   </h3>
@@ -127,7 +127,7 @@ export default async function ImageDetailPage({ params }: Props) {
                       <Link
                         key={tag}
                         href={`/images?search=${encodeURIComponent(tag)}`}
-                        className="rounded-full bg-slate-100 hover:bg-slate-200 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-750 transition"
+                        className="rounded-full bg-slate-100/80 hover:bg-slate-200/80 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:bg-zinc-700/80 transition-all duration-200 hover:scale-105"
                       >
                         #{tag}
                       </Link>
@@ -137,7 +137,7 @@ export default async function ImageDetailPage({ params }: Props) {
               )}
 
               {image.description && (
-                <div className="border-t border-slate-100 pt-6 dark:border-zinc-850">
+                <div className="border-t border-slate-100/60 pt-6 dark:border-zinc-800/60">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                     Description
                   </h3>
@@ -148,7 +148,7 @@ export default async function ImageDetailPage({ params }: Props) {
               )}
             </div>
 
-            <div className="mt-8 rounded-2xl bg-slate-50 p-4 dark:bg-zinc-950 text-xs text-slate-500">
+            <div className="mt-8 rounded-2xl bg-slate-50/80 backdrop-blur-sm p-4 dark:bg-zinc-950/50 text-xs text-slate-500">
               <span className="font-semibold block mb-1">Standard License Agreement</span>
               <span>All purchases include unlimited digital royalty-free personal and commercial usage licenses.</span>
             </div>
@@ -157,13 +157,16 @@ export default async function ImageDetailPage({ params }: Props) {
 
         {/* Related Images Section */}
         {relatedImages.length > 0 && (
-          <section className="border-t border-slate-200/60 pt-16 dark:border-zinc-850">
+          <section className="pt-16">
+            <div className="gradient-divider mb-12" />
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">
               Related Visuals
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {relatedImages.map((img) => (
-                <ImageCard key={img.id} image={img} showCategory={false} />
+              {relatedImages.map((img, index) => (
+                <div key={img.id} className={`animate-fade-in-up stagger-${Math.min(index + 1, 4)}`}>
+                  <ImageCard image={img} showCategory={false} />
+                </div>
               ))}
             </div>
           </section>

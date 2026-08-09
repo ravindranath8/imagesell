@@ -4,12 +4,15 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-slate-100 bg-white py-12 dark:border-zinc-800 dark:bg-zinc-950">
+    <footer className="relative w-full border-t border-slate-100/60 bg-white/80 backdrop-blur-sm py-12 dark:border-zinc-800/60 dark:bg-zinc-950/80">
+      {/* Animated gradient top border */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent animate-gradient-x" style={{ backgroundSize: "200% 100%" }} />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* About Section */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-indigo-400">
+            <h3 className="text-lg font-bold text-shimmer bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400">
               PixelVault
             </h3>
             <p className="text-sm text-slate-500 leading-relaxed dark:text-zinc-400">
@@ -24,17 +27,17 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-slate-500 dark:text-zinc-400">
               <li>
-                <Link href="/" className="hover:text-blue-600 transition">
+                <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/images" className="hover:text-blue-600 transition">
+                <Link href="/images" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
                   Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/images?showCategories=true" className="hover:text-blue-600 transition">
+                <Link href="/images?showCategories=true" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
                   Categories
                 </Link>
               </li>
@@ -48,17 +51,17 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-slate-500 dark:text-zinc-400">
               <li>
-                <Link href="/privacy" className="hover:text-blue-600 transition">
+                <Link href="/privacy" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-blue-600 transition">
+                <Link href="/terms" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-blue-600 transition">
+                <Link href="/contact" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
                   Contact Support
                 </Link>
               </li>
@@ -76,7 +79,7 @@ export default function Footer() {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-slate-100 p-2.5 text-slate-500 hover:bg-slate-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 transition"
+                className="rounded-full bg-slate-100/80 p-2.5 text-slate-500 hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 hover:text-white hover:shadow-lg hover:shadow-purple-500/20 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:text-white transition-all duration-300 hover:scale-110"
                 aria-label="Follow us on Instagram"
               >
                 <svg
@@ -101,7 +104,7 @@ export default function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-slate-100 p-2.5 text-slate-500 hover:bg-slate-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 transition"
+                className="rounded-full bg-slate-100/80 p-2.5 text-slate-500 hover:bg-gradient-to-br hover:from-blue-400 hover:to-blue-600 hover:text-white hover:shadow-lg hover:shadow-blue-500/20 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:text-white transition-all duration-300 hover:scale-110"
                 aria-label="Follow us on Twitter"
               >
                 <svg
@@ -124,7 +127,7 @@ export default function Footer() {
                 href="https://github.com"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-slate-100 p-2.5 text-slate-500 hover:bg-slate-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 transition"
+                className="rounded-full bg-slate-100/80 p-2.5 text-slate-500 hover:bg-gradient-to-br hover:from-gray-700 hover:to-gray-900 hover:text-white hover:shadow-lg hover:shadow-gray-500/20 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:text-white transition-all duration-300 hover:scale-110"
                 aria-label="View Github Repository"
               >
                 <svg
@@ -146,12 +149,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-slate-100 pt-8 text-center md:flex md:justify-between md:items-center dark:border-zinc-800">
+        <div className="border-t border-slate-100/60 pt-8 text-center md:flex md:justify-between md:items-center dark:border-zinc-800/60">
           <p className="text-sm text-slate-400 dark:text-zinc-500">
             &copy; {currentYear} PixelVault. All rights reserved. Made for visual excellence.
           </p>
           <div className="mt-4 md:mt-0 flex justify-center gap-4 text-xs text-slate-400 dark:text-zinc-500">
-            <span>Development Mode (Local Storage & Local Media Assets)</span>
+            <span>Development Mode (Local Storage &amp; Local Media Assets)</span>
           </div>
         </div>
       </div>

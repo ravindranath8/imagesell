@@ -47,7 +47,7 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? "glass-nav shadow-lg"
+          ? "glass-nav shadow-lg shadow-black/[0.03] dark:shadow-black/[0.15]"
           : "bg-transparent"
       }`}
     >
@@ -55,8 +55,8 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex shrink-0">
-            <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
-              <span className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 bg-clip-text text-2xl font-bold tracking-tight text-transparent text-glow">
+            <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity group">
+              <span className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 bg-clip-text text-2xl font-bold tracking-tight text-transparent text-shimmer">
                 PixelVault
               </span>
             </Link>
@@ -75,19 +75,28 @@ export default function Navbar() {
                 }`}
               >
                 {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all group-hover:w-full"></span>
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-300 ${
+                    pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </Link>
             ))}
             {isAdmin && (
               <Link
                 href="/admin"
-                className={`text-sm font-semibold transition-colors duration-200 hover:text-blue-600 dark:hover:text-blue-400 ${
+                className={`relative text-sm font-semibold transition-colors duration-200 group hover:text-blue-600 dark:hover:text-blue-400 ${
                   pathname === "/admin"
                     ? "text-blue-600 dark:text-blue-400"
                     : "text-slate-600 dark:text-zinc-300"
                 }`}
               >
                 Admin Dashboard
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-300 ${
+                    pathname === "/admin" ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </Link>
             )}
           </nav>
@@ -97,7 +106,7 @@ export default function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="rounded-full p-2 text-slate-500 hover:bg-slate-100 dark:text-zinc-400 dark:hover:bg-zinc-800 transition"
+              className="rounded-full p-2 text-slate-500 hover:bg-slate-100/80 dark:text-zinc-400 dark:hover:bg-zinc-800/80 transition-all duration-200 hover:scale-110"
               aria-label="Toggle dark mode"
             >
               {theme === "light" ? (
@@ -137,14 +146,14 @@ export default function Navbar() {
             {isAdmin ? (
               <button
                 onClick={handleLogout}
-                className="rounded-2xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                className="rounded-2xl border border-slate-200 bg-white/80 backdrop-blur-sm px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700"
               >
                 Admin Logout
               </button>
             ) : (
               <Link
                 href="/admin/login"
-                className="rounded-2xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition"
+                className="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 hover:from-blue-500 hover:to-indigo-500 transition-all duration-200"
               >
                 Admin Login
               </Link>
@@ -234,18 +243,22 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-900 transition-all">
-          <nav className="flex flex-col gap-4">
-            {NAV_LINKS.map((link) => (
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+          mobileMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="border-t border-slate-100 glass-premium px-4 py-4 dark:border-zinc-800">
+          <nav className="flex flex-col gap-2">
+            {NAV_LINKS.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-sm font-semibold p-2 rounded-xl transition ${
+                className={`text-sm font-semibold p-3 rounded-xl transition-all duration-200 animate-fade-in-up stagger-${index + 1} ${
                   pathname === link.href
-                    ? "bg-blue-50 text-blue-600 dark:bg-zinc-800 dark:text-blue-400"
-                    : "text-slate-600 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    ? "bg-blue-50/80 text-blue-600 dark:bg-zinc-800/80 dark:text-blue-400"
+                    : "text-slate-600 hover:bg-slate-50/80 dark:text-zinc-300 dark:hover:bg-zinc-800/80"
                 }`}
               >
                 {link.label}
@@ -255,10 +268,10 @@ export default function Navbar() {
               <Link
                 href="/admin"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-sm font-semibold p-2 rounded-xl transition ${
+                className={`text-sm font-semibold p-3 rounded-xl transition ${
                   pathname === "/admin"
-                    ? "bg-blue-50 text-blue-600 dark:bg-zinc-800 dark:text-blue-400"
-                    : "text-slate-600 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    ? "bg-blue-50/80 text-blue-600 dark:bg-zinc-800/80 dark:text-blue-400"
+                    : "text-slate-600 hover:bg-slate-50/80 dark:text-zinc-300 dark:hover:bg-zinc-800/80"
                 }`}
               >
                 Admin Dashboard
@@ -266,14 +279,14 @@ export default function Navbar() {
             )}
 
             {/* Mobile Auth Button */}
-            <div className="border-t border-slate-100 pt-4 dark:border-zinc-800">
+            <div className="border-t border-slate-100/60 pt-4 mt-2 dark:border-zinc-800/60">
               {isAdmin ? (
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     handleLogout();
                   }}
-                  className="w-full rounded-2xl bg-slate-100 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-200 transition dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                  className="w-full rounded-2xl bg-slate-100/80 backdrop-blur-sm py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-200 transition dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700"
                 >
                   Admin Logout
                 </button>
@@ -281,7 +294,7 @@ export default function Navbar() {
                 <Link
                   href="/admin/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full rounded-2xl bg-blue-600 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition"
+                  className="block w-full rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:from-blue-500 hover:to-indigo-500 transition-all"
                 >
                   Admin Login
                 </Link>
@@ -289,7 +302,7 @@ export default function Navbar() {
             </div>
           </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 }
