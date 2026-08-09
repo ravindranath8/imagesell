@@ -20,17 +20,17 @@ if (globalForPrisma.prisma) {
   if (!connectionString) {
     throw new Error("DATABASE_URL environment variable is missing.");
   }
-  
+
   const pool = new pg.Pool({
     connectionString,
   });
   const adapter = new PrismaPg(pool);
-  
+
   prismaInstance = new PrismaClient({
     adapter,
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
-  
+
   if (process.env.NODE_ENV !== "production") {
     globalForPrisma.prisma = prismaInstance;
   }
