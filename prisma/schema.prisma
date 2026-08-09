@@ -6,7 +6,8 @@
 // NOT in this file. Only the provider is declared here.
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../generated/prisma"
 }
 
 datasource db {
